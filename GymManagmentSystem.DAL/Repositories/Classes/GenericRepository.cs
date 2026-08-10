@@ -33,20 +33,14 @@ namespace GymManagementSystem.DAL.Repositories.Classes
             => await _dbSet.FindAsync(id,ct);
         
 
-        public void Add(TEntity entity)
-        {
-             _dbSet.Add(entity);
-        }
+        public void Add(TEntity entity) => _dbSet.Add(entity);
+        
 
-        public void Update(TEntity entity)
-        {
-            _dbSet.Update(entity);
-        }
+        public void Update(TEntity entity) => _dbSet.Update(entity);
+        
 
-        public void Delete(TEntity entity)
-        {
-            _dbSet.Remove(entity);
-        }
+        public void Delete(TEntity entity) => _dbSet.Remove(entity);
+        
 
         public Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken ct)
         {

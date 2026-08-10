@@ -24,6 +24,8 @@ namespace GymManagementSystem.DAL.Repositories.Classes
             BookingRepository = bookingRepository;
         }
 
+
+        //Dictionary to get existing repo or create it for services
         public IGenericRepository<TEntity> GetRepository<TEntity>() where TEntity : BaseEntity, new()
         {
             var typeName= typeof(TEntity).Name;
@@ -37,9 +39,12 @@ namespace GymManagementSystem.DAL.Repositories.Classes
             }
         }
 
+        // savechanges to commit all pending opertions
         public async Task<int> SaveChangesAsync(CancellationToken ct = default)
             => await _dbContext.SaveChangesAsync(ct);
 
+
+        // access to specific repos
         public IMembershipRepository MembershipRepository { get; }
         public ISessionRepository SessionRepository { get; }
         public IBookingRepository BookingRepository { get; }
