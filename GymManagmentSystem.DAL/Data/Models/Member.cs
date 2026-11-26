@@ -12,7 +12,7 @@ namespace GymManagmentSystem.DAL.Data.Models
         //joindate = createdat of base entity
         #region relationships
         public HealthRecord HealthRecord { get; set; } = default!;
-        public ICollection<Membership> Memberships { get; set; }
+        public ICollection<Membership> Memberships { get; set; } = default!;
         public ICollection<Booking> MemberSessions { get; set; } = default!;
         #endregion
     }

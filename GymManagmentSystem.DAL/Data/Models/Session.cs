@@ -20,7 +20,7 @@ namespace GymManagmentSystem.DAL.Data.Models
         public Category Category { get; set; } = default!;
         public int CategoryId { get; set; }
 
-        public ICollection<Booking> SessionMembers { get; set; }
+        public ICollection<Booking> SessionMembers { get; set; } = default!;
         #endregion
     }
 }

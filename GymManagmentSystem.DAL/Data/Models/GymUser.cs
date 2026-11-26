@@ -14,7 +14,7 @@ namespace GymManagmentSystem.DAL.Data.Models
         public string Email { get; set; } = default!;
         public string Phone { get; set; } = default!;
         public DateOnly DOB { get; set; }
-        public Address Address { get; set; }
+        public Address Address { get; set; } = default!;
         public Gender Gender { get; set; }
 
     }

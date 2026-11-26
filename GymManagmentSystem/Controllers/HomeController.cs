@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace GymManagmentSystem.Controllers
+namespace GymManagementSystem.Controllers
 {
     [Authorize]
     public class HomeController : Controller

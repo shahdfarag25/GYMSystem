@@ -2,9 +2,13 @@ using GymManagementSystem.BLL;
 using GymManagementSystem.BLL.Services.AttachmentService;
 using GymManagementSystem.BLL.Services.Classes;
 using GymManagementSystem.BLL.Services.Interfaces;
+using GymManagementSystem.DAL.Data.DataSeeding;
+using GymManagementSystem.DAL.Data.Models;
 using GymManagementSystem.DAL.Repositories.Classes;
 using GymManagementSystem.DAL.Repositories.Interfaces;
+using GymManagementSystem.PL;
 using GymManagmentSystem.DAL.Data.DBContexts;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 
@@ -38,28 +42,28 @@ namespace GymManagementSystem
             builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddScoped<ISessionService, SessionService>();
             builder.Services.AddScoped<IMembershipService, MembershipService>();
-            builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
             builder.Services.AddScoped<IBookingService, BookingService>();
-
+            builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
 
-            
-            
-            
-            
-            
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(config =>
+            {
+                config.User.RequireUniqueEmail=true;
+                config.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(2);
+                config.Lockout.MaxFailedAccessAttempts= 5;
+            })
+                .AddEntityFrameworkStores<GymDBContext>();
+
+           
+
+
+
             var app = builder.Build();
 
+            // data seeding
+            await app.MigrateAndSeedDatabaseAsync();
 
-            using var scope = app.Services.CreateScope();
-            var dbContext = scope.ServiceProvider.GetRequiredService<GymDBContext>();
-            var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
-            var pendingMigrations = await dbContext.Database.GetPendingMigrationsAsync();
-            if(pendingMigrations.Any())
-            {
-                logger.LogInformation($"Applying {pendingMigrations.Count()} Pending Migrations");
-                await dbContext.Database.MigrateAsync();
-            }
+
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

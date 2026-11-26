@@ -32,9 +32,7 @@ namespace GymManagmentSystem.DAL.Data.DBContexts
         public DbSet<HealthRecord> HealthRecords { get; set; }
         public DbSet<Membership> Memberships { get; set; }
         public DbSet<Booking> Bookings { get; set; }
-        public DbSet<IdentityUser> Users { get; set; }
-        public DbSet<IdentityRole> Roles { get; set; }
-        public DbSet<IdentityUserRole<string>> UserRoles { get; set; }
+        
 
     }
 }

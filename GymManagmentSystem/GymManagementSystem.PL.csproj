@@ -7,12 +7,17 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="17.0.0" />
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="9.0.12" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\GymManagmentSystem.BLL\GymManagementSystem.BLL.csproj" />
     <ProjectReference Include="..\GymManagmentSystem.DAL\GymManagementSystem.DAL.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="MembersPhoto\" />
   </ItemGroup>
 
 </Project>

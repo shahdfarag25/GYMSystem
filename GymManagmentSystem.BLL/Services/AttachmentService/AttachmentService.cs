@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace GymManagementSystem.BLL.Services.AttachmentService
 {
-    public class AttachmentService
+    public class AttachmentService : IAttachmentService
     {
         
         private readonly long _maxFileSize = 5 * 1024 * 1024; 
@@ -66,6 +66,7 @@ namespace GymManagementSystem.BLL.Services.AttachmentService
             var uploadsFolder = Path.Combine(_env.ContentRootPath, folderName);
             Directory.CreateDirectory(uploadsFolder);
 
+            // $"{Guid.NewGuid()}{fileName}"; 'long name in db'
             var storedFileName = $"{Guid.NewGuid()}{extension}";
             var filePath = Path.Combine(uploadsFolder, storedFileName);
 

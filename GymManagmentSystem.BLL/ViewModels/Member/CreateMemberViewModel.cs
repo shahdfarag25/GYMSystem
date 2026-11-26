@@ -11,6 +11,7 @@ namespace GymManagementSystem.BLL.ViewModels.Member
 {
     public class CreateMemberViewModel
     {
+
         [Required(ErrorMessage = "Profile photo is required")]
         [Display(Name = "Profile Photo")]
         public IFormFile PhotoFile { get; set; } = default!;
