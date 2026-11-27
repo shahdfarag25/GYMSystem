@@ -6,7 +6,7 @@ using System.Globalization;
 
 namespace GymManagementSystem.PL.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "SuperAdmin")]
     public class TrainerController : Controller
     {
         private readonly ITrainerService _trainerService;

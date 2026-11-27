@@ -17,10 +17,13 @@ namespace GymManagementSystem.PL.Controllers
         private readonly ILogger<AccountController> _logger = logger;
 
         #region Login
+        //show form view
         public IActionResult Login()
         {
             return View();
         }
+
+        // login action
         [HttpPost]
         public async Task<IActionResult> Login(LoginViewModel model, CancellationToken ct = default)
         {
@@ -38,17 +41,18 @@ namespace GymManagementSystem.PL.Controllers
 
             if (result.Succeeded)
             {
-                _logger.LogInformation("User {UserId} signed in.", user.Id);
+                _logger.LogInformation($"User {user.UserName} signed in.");
                 return RedirectToAction(nameof(HomeController.Index), "Home");
             }
-            if (result.IsLockedOut)
+            else if (result.IsLockedOut)
             {
-                _logger.LogWarning("User {UserId} is locked out.", user.Id);
+                _logger.LogWarning($"User {user.UserName} is locked out.");
                 ModelState.AddModelError("InvalidLogin", "This account is temporarily locked. Try again later.");
             }
             else if (result.IsNotAllowed)
             {
                 ModelState.AddModelError("InvalidLogin", "Sign-in is not allowed for this account.");
+
             }
             else
             {
@@ -69,7 +73,10 @@ namespace GymManagementSystem.PL.Controllers
             return RedirectToAction(nameof(Login));
         }
         #endregion
+        #region Access Denied
         public IActionResult AccessDenied() => View();
+        #endregion
+
 
     }
 }
